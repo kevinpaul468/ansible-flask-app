@@ -1,0 +1,37 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for nginx
+
+- name: Installing nginx
+  apt:
+    name: nginx
+
+- name: copy proxy config for HTTP
+  template:
+    src: flaskapp_insecure
+    dest: /etc/nginx/sites-available/flaskapp
+  when: flask_server_secure != true
+
+- name: copy proxy config for HTTPS
+  template:
+    src: flaskapp_secure
+    dest: /etc/nginx/sites-available/flaskapp
+  when: flask_server_secure == true
+
+- name: enable the proxy site
+  file:
+    src: /etc/nginx/sites-available/flaskapp
+    dest: /etc/nginx/sites-enabled/flaskapp
+    state: link
+
+- name: remove the default file if it exists
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: reload nginx
+
+- name: Testing if nginx is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes
