@@ -6,17 +6,11 @@
   apt:
     name: nginx
 
-- name: copy proxy config for HTTP
+- name: copy proxy config
   template:
-    src: flaskapp_insecure
+    src: flaskapp.j2
     dest: /etc/nginx/sites-available/flaskapp
-  when: flask_server_secure != true
-
-- name: copy proxy config for HTTPS
-  template:
-    src: flaskapp_secure
-    dest: /etc/nginx/sites-available/flaskapp
-  when: flask_server_secure == true
+  notify: reload nginx
 
 - name: enable the proxy site
   file:

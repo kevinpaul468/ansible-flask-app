@@ -1,0 +1,6 @@
+- name: Deploy flask app with nginx proxy
+  hosts: hosts
+  become: true
+  roles:
+    - flaskapp
+    - nginx
