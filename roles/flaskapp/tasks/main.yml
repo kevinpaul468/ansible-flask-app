@@ -1,0 +1,44 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for flaskapp
+
+- name: Install python venv if not installed
+  apt:
+    name: python3-venv
+    state: present
+    update_cache: yes
+
+- name: create folder for the application
+  file:
+    path: "{{ flask_app_location }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+- name: upload application files
+  copy:
+    src: files/
+    dest: "{{  flask_app_location }}/"
+
+- name: create a venv and install requirements if not already installed
+  pip:
+    requirements: "{{ flask_app_location }}/requirements.txt"
+    virtualenv: {{ venv_dir }}
+    virtualenv_command: python -m venv
+    executable: "{{ venv_dir }}/bin/pip"
+
+- name: add systemd service for gunicorn
+  template:
+    src: templates/flask.service.j2
+    dest: /etc/systemd/system/flask.service
+    mode: '0644'
+
+- name: update services
+  systemd:
+    daemon_reload: true
+
+- name: start and enable the flask service
+  systemd:
+    name: flask
+    state: started
+    enabled: true
