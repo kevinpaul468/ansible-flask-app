@@ -12,33 +12,34 @@
   file:
     path: "{{ flask_app_location }}"
     state: directory
-    owner: "{{ ansible_user }}"
-    group: "{{ ansible_user }}"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
 
 - name: upload application files
   copy:
     src: files/
     dest: "{{  flask_app_location }}/"
+  notify: Reload flaskapp
 
 - name: create a venv and install requirements if not already installed
   pip:
     requirements: "{{ flask_app_location }}/requirements.txt"
-    virtualenv: {{ venv_dir }}
-    virtualenv_command: python -m venv
-    executable: "{{ venv_dir }}/bin/pip"
+    virtualenv: "{{ venv_dir }}"
+    virtualenv_command: python3 -m venv
+  notify: Reload flaskapp
 
 - name: add systemd service for gunicorn
   template:
-    src: templates/flask.service.j2
-    dest: /etc/systemd/system/flask.service
-    mode: '0644'
+    src: templates/flaskapp.service.j2
+    dest: /etc/systemd/system/flaskapp.service
+    mode: "0644"
 
 - name: update services
   systemd:
     daemon_reload: true
 
-- name: start and enable the flask service
+- name: start and enable the flaskapp service
   systemd:
-    name: flask
+    name: flaskapp
     state: started
     enabled: true

@@ -1,3 +1,7 @@
-#SPDX-License-Identifier: MIT-0
+# SPDX-License-Identifier: MIT-0
 ---
 # defaults file for nginx
+
+flask_server_secure: false
+ssl_certificate_path: "/etc/letsencrypt/live/flask.example.com/fullchain.pem"
+ssl_certificate_key_path: "/etc/letsencrypt/live/flask.example.com/privkey.pem"

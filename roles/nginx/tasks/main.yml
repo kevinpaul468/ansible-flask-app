@@ -1,4 +1,4 @@
-#SPDX-License-Identifier: MIT-0
+# SPDX-License-Identifier: MIT-0
 ---
 # tasks file for nginx
 
@@ -10,7 +10,7 @@
   template:
     src: flaskapp.j2
     dest: /etc/nginx/sites-available/flaskapp
-  notify: reload nginx
+  notify: Reload nginx
 
 - name: enable the proxy site
   file:
@@ -22,10 +22,10 @@
   file:
     path: /etc/nginx/sites-enabled/default
     state: absent
-  notify: reload nginx
+  notify: Reload nginx
 
 - name: Testing if nginx is running
   service:
     name: nginx
     state: started
-    enabled: yes
+    enabled: true

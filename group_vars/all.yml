@@ -1,11 +1,4 @@
-# host
-flask_server_name: 'flask.example.com'
-flask_server_port: '80'
-flask_server_host: '0.0.0.0'
-
-# connection
-flask_server_secure: false
-
-# ssl
-ssl_certificate_path: '/etc/letsencrypt/live/flask.example.com/fullchain.pem'
-ssl_certificate_key_path: '/etc/letsencrypt/live/flask.example.com/privkey.pem'
+---
+flask_server_name: "flask.example.com"
+flask_server_port: "8080"
+flask_server_host: "0.0.0.0"
