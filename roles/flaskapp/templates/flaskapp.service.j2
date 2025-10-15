@@ -3,10 +3,10 @@ Description=Gunicorn instance to serve a flask app
 After=network.target auditd.service
 
 [Service]
-User={{ app_user }}
-Group={{ app_user }}
+User={{ flaskapp_user }}
+Group={{ flaskapp_user }}
 WorkingDirectory={{ flask_app_location }}
-ExecStart={{ venv_dir }}/bin/gunicorn app:app -w 2 -b {{ flask_server_host }}:{{flask_server_port}}
+ExecStart={{ flaskapp_venv_dir }}/bin/gunicorn app:app -w {{ flaskapp_workers }} -b {{ flask_server_host }}:{{flask_server_port}}
 Restart=always
 
 [Install]

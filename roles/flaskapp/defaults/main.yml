@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT-0
 ---
 # defaults file for flaskapp
-app_user: www-data
+flaskapp_user: www-data
 flask_app_location: /opt/flaskapp
-venv_dir: "{{ flask_app_location }}/.venv"
+flaskapp_venv_dir: "{{ flask_app_location }}/.venv"
+flaskapp_workers: 2

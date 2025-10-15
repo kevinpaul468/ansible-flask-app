@@ -2,18 +2,18 @@
 ---
 # tasks file for flaskapp
 
-- name: Install python venv if not installed
+- name: Installing python
   apt:
     name: python3-venv
     state: present
     update_cache: yes
 
-- name: create folder for the application
+- name: creating application folder at {{ flask_app_location }}
   file:
     path: "{{ flask_app_location }}"
     state: directory
-    owner: "{{ app_user }}"
-    group: "{{ app_user }}"
+    owner: "{{ flaskapp_user }}"
+    group: "{{ flaskapp_user }}"
 
 - name: upload application files
   copy:
@@ -24,7 +24,7 @@
 - name: create a venv and install requirements if not already installed
   pip:
     requirements: "{{ flask_app_location }}/requirements.txt"
-    virtualenv: "{{ venv_dir }}"
+    virtualenv: "{{ flaskapp_venv_dir }}"
     virtualenv_command: python3 -m venv
   notify: Reload flaskapp
 
@@ -40,6 +40,12 @@
 
 - name: start and enable the flaskapp service
   systemd:
+    name: flaskapp
+    state: started
+    enabled: true
+
+- name: Testing if flaskapp is running
+  service:
     name: flaskapp
     state: started
     enabled: true

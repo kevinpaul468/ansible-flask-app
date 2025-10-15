@@ -3,6 +3,6 @@
 # handlers file for flaskapp
 
 - name: Reload flaskapp
-  service:
+  ansible.builtin.service:
     name: flaskapp
-    state: reloaded
+    state: restarted
